@@ -15,12 +15,11 @@ import {
   Hammer,
   Tree,
   Key,
+  ArrowLeft,
   ArrowRight,
 } from "@phosphor-icons/react/dist/ssr";
 import type { Icon } from "@phosphor-icons/react/dist/lib/types";
 import ScrollReveal from "./ScrollReveal";
-import { useMotion } from "@/lib/motion/useMotion";
-import { pinnedShowcase } from "@/lib/motion/animations";
 
 type Industry = {
   title: string;
@@ -380,55 +379,60 @@ function MobileIndustryCard({
  * full screen as it arrives, then scrolling steps through each industry.
  */
 function IndustriesShowcase() {
-  const stageRef = useRef<HTMLDivElement>(null);
-  const frameRef = useRef<HTMLDivElement>(null);
-  const goToRef = useRef<((index: number) => void) | null>(null);
   const [active, setActive] = useState(0);
+  const dragStartX = useRef<number | null>(null);
 
-  useMotion(
-    (env) => {
-      const stage = stageRef.current;
-      const frame = frameRef.current;
-      if (!stage || !frame) return;
-      goToRef.current =
-        pinnedShowcase(stage, env, {
-          frame,
-          layers: Array.from(frame.querySelectorAll<HTMLElement>("[data-industry-layer]")),
-          onIndex: setActive,
-        }) ?? null;
-      return () => {
-        goToRef.current = null;
-      };
-    },
-    { scope: stageRef },
-  );
+  const select = (index: number) => {
+    const total = industries.length;
+    setActive(((index % total) + total) % total);
+  };
 
-  const select = (index: number) =>
-    goToRef.current ? goToRef.current(index) : setActive(index);
+  const prev = () => select(active - 1);
+  const next = () => select(active + 1);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    dragStartX.current = e.clientX;
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (dragStartX.current === null) return;
+    const deltaX = e.clientX - dragStartX.current;
+    dragStartX.current = null;
+    if (Math.abs(deltaX) > 48) {
+      if (deltaX < 0) next();
+      else prev();
+    }
+  };
+
   const { title, tag, summary, highlights, Icon } = industries[active];
 
   return (
-    <div ref={stageRef} className="rich-desktop-only relative h-[100svh] w-full overflow-hidden bg-wild-sand">
-      <div ref={frameRef} className="relative h-full w-full overflow-hidden bg-aztec">
-        {industries.map((industry, index) => (
-          <div
-            key={industry.title}
-            data-industry-layer
+    <div
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      className="rich-desktop-only relative h-[85svh] min-h-[560px] max-h-[820px] w-full overflow-hidden bg-wild-sand select-none touch-pan-y"
+    >
+      <div className="relative h-full w-full overflow-hidden bg-aztec">
+        <AnimatePresence mode="sync" initial={false}>
+          <motion.div
+            key={industries[active].title}
+            initial={{ opacity: 0, scale: 1.03 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.65, ease: smoothEase }}
             className="absolute inset-0"
-            style={{ opacity: index === 0 ? 1 : 0, zIndex: index }}
-            aria-hidden={index !== active}
           >
             <Image
-              src={industry.image}
-              alt={industry.title}
+              src={industries[active].image}
+              alt={industries[active].title}
               fill
               quality={90}
               className="object-cover"
-              style={{ objectPosition: industry.imagePosition ?? "center" }}
+              style={{ objectPosition: industries[active].imagePosition ?? "center" }}
               sizes="100vw"
             />
-          </div>
-        ))}
+          </motion.div>
+        </AnimatePresence>
 
         {/* Legibility scrims */}
         <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-r from-aztec/85 via-aztec/35 to-transparent" />
@@ -516,9 +520,29 @@ function IndustriesShowcase() {
             </div>
 
             <div className="flex items-center justify-between lg:mt-5">
-              <span className="font-sans text-xs font-bold tabular-nums tracking-[.2em] text-white/70">
-                {String(active + 1).padStart(2, "0")} / {String(industries.length).padStart(2, "0")}
-              </span>
+              <div className="flex items-center gap-3">
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={prev}
+                    aria-label="Previous industry"
+                    className="inline-flex h-8 w-8 items-center justify-center border border-white/20 bg-aztec/50 text-white/80 transition-colors hover:border-yellow-green hover:text-yellow-green"
+                  >
+                    <ArrowLeft size={14} weight="bold" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={next}
+                    aria-label="Next industry"
+                    className="inline-flex h-8 w-8 items-center justify-center border border-white/20 bg-aztec/50 text-white/80 transition-colors hover:border-yellow-green hover:text-yellow-green"
+                  >
+                    <ArrowRight size={14} weight="bold" />
+                  </button>
+                </div>
+                <span className="font-sans text-xs font-bold tabular-nums tracking-[.2em] text-white/70">
+                  {String(active + 1).padStart(2, "0")} / {String(industries.length).padStart(2, "0")}
+                </span>
+              </div>
               <div className="flex gap-1.5">
                 {industries.map((industry, index) => (
                   <button

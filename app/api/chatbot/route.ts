@@ -35,8 +35,8 @@ Personality: Warm, witty, charming, and gently persuasive. Use emojis naturally 
 - WhatsApp: Use the button on the website
 
 ## SERVICES & PRICING
-- Standard Clean (£18/hr): Regular maintenance (dusting, vacuuming, mopping).
-- Deep Clean (£24/hr): Intensive refresh (oven, interior windows, limescale).
+- Standard Clean (£20/hr): Regular maintenance (dusting, vacuuming, mopping).
+- Deep Clean (£25/hr): Intensive refresh (oven, interior windows, limescale).
 - End of Tenancy (From £150): Full sanitisation + deposit-back guarantee.
 - Property Services: Management support, letting services, move-in/move-out assistance and property care.
 - Garden & Exterior Care: Patios, driveways, seasonal tidy-ups and exterior refresh.

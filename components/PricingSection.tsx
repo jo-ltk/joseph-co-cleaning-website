@@ -25,7 +25,7 @@ type Plan = {
 const plans: Plan[] = [
   {
     name: "Standard Clean",
-    price: "18",
+    price: "20",
     unit: "/hr",
     tagline: "Weekly rhythm",
     description: "Ideal for regular home maintenance and light commercial upkeep.",
@@ -39,7 +39,7 @@ const plans: Plan[] = [
   },
   {
     name: "Deep Clean",
-    price: "24",
+    price: "25",
     unit: "/hr",
     tagline: "Most booked",
     description: "Intensive seasonal refresh with detail work standard cleans skip.",

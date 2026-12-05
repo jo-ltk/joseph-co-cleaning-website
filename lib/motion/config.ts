@@ -15,8 +15,8 @@ export const MOTION = {
 
   /** Lenis smooth scroll (fine pointer only; touch keeps native scrolling). Lower lerp = silkier, slower catch-up. */
   lenis: {
-    lerp: 0.085,
-    wheelMultiplier: 1,
+    lerp: 0.11,
+    wheelMultiplier: 1.05,
   },
 
   ease: {
