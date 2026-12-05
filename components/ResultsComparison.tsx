@@ -15,7 +15,7 @@ const comparisons = [
     after: "/images/transformation-kitchen-after.jpg",
     beforeAlt: "Cluttered kitchen before professional cleaning",
     afterAlt: "Spotless kitchen after a Joseph.co clean",
-    frame: "aspect-[4/5] md:aspect-[16/11] lg:aspect-[3/4]",
+    frame: "aspect-[4/3] md:aspect-[16/11] lg:aspect-[3/4]",
     sizes: "(max-width: 1024px) 100vw, 36vw",
   },
   {
@@ -31,21 +31,21 @@ const comparisons = [
 
 export default function ResultsComparison() {
   return (
-    <section className="overflow-hidden bg-white px-5 pb-16 pt-12 md:px-10 md:pb-28 md:pt-20 lg:px-20">
+    <section className="overflow-hidden bg-white px-4 py-12 sm:px-5 md:px-10 md:py-20 lg:px-20">
       <div className="mx-auto max-w-[1450px]">
         {/* Header */}
-        <div className="mb-12 grid gap-8 md:mb-16 lg:grid-cols-12 lg:items-end lg:gap-12">
+        <div className="mb-8 grid gap-4 md:mb-12 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="lg:col-span-8">
             <span
               data-reveal
-              className="mb-5 flex items-center gap-3 text-sm font-semibold uppercase tracking-widest text-pine-green"
+              className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-pine-green md:mb-4 md:text-sm"
             >
               <span className="h-px w-10 bg-pine-green" aria-hidden />
               The Transformation
             </span>
             <ScrollReveal
               as="h2"
-              containerClassName="max-w-3xl text-3xl leading-[1.05] tracking-tight text-aztec md:text-5xl lg:text-6xl"
+              containerClassName="max-w-3xl text-[1.75rem] leading-[1.1] tracking-tight md:text-4xl lg:text-5xl text-aztec"
             >
               Immaculate Standards, Visible Results
             </ScrollReveal>
@@ -53,7 +53,7 @@ export default function ResultsComparison() {
           <p
             data-reveal
             data-reveal-delay="0.15"
-            className="max-w-sm border-t border-pine-green/30 pt-5 text-base leading-relaxed text-xanadu md:text-lg lg:col-span-4 lg:justify-self-end"
+            className="max-w-sm text-[15px] leading-relaxed text-xanadu md:border-t md:border-pine-green/30 md:pt-5 md:text-lg lg:col-span-4 lg:justify-self-end"
           >
             Experience the dramatic difference our specialized cleaning protocols make in
             restoring and maintaining premium environments.
@@ -61,11 +61,11 @@ export default function ResultsComparison() {
         </div>
 
         {/* Cards */}
-        <div data-reveal-group className="grid grid-cols-1 items-start gap-12 px-[10px] lg:grid-cols-[9fr_16fr] lg:gap-10">
+        <div data-reveal-group className="grid grid-cols-1 items-start gap-8 px-1.5 md:px-[10px] lg:grid-cols-[9fr_16fr] lg:gap-10">
           {comparisons.map((item, index) => (
             <figure key={item.label} data-reveal-item className="group/card">
               {/* Frame drawn with outline (no layout space) so the 9fr/16fr split keeps equal heights */}
-              <div className="shadow-[0_24px_80px_rgba(17,32,37,0.12)] outline outline-[10px] outline-wild-sand">
+              <div className="shadow-[0_24px_80px_rgba(17,32,37,0.12)] outline outline-[6px] outline-wild-sand md:outline-[10px]">
                 <BeforeAfterSlider
                   beforeImage={item.before}
                   afterImage={item.after}
@@ -78,11 +78,11 @@ export default function ResultsComparison() {
                 />
               </div>
 
-              <figcaption className="mt-8 flex items-center justify-between gap-4 border-b border-aztec/10 pb-5">
+              <figcaption className="mt-4 flex items-center justify-between gap-4 border-b border-aztec/10 pb-3 md:mt-6 md:pb-5">
                 <div className="flex items-baseline gap-4">
                   <span
                     aria-hidden
-                    className="font-sans text-4xl font-semibold leading-none text-transparent [-webkit-text-stroke:1px_rgba(17,32,37,0.25)] md:text-5xl"
+                    className="font-sans text-3xl font-semibold leading-none text-transparent [-webkit-text-stroke:1px_rgba(17,32,37,0.25)] md:text-5xl"
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>

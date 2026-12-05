@@ -77,7 +77,7 @@ const testimonials: Testimonial[] = [
 // Variant A (narrow, 240px) — tall text card with a slim image strip at the bottom
 function CardA({ name, location, quote, image, alt }: Testimonial) {
   return (
-    <article className="group flex-shrink-0 w-[240px] h-[520px] bg-white border border-aztec/8 overflow-hidden flex flex-col transition-all duration-300 hover:shadow-xl">
+    <article className="group flex-shrink-0 w-[240px] h-auto md:h-[520px] bg-white border border-aztec/8 overflow-hidden flex flex-col transition-all duration-300 hover:shadow-xl">
       <div className="p-6 flex-1 flex flex-col justify-between">
         <div>
           <span className="block font-serif text-[64px] leading-[0.7] text-yellow-green mb-3 select-none">"</span>
@@ -104,7 +104,7 @@ function CardA({ name, location, quote, image, alt }: Testimonial) {
 // Variant B (wide, 420px) — landscape with image on the left half, quote filling the right
 function CardB({ name, location, quote, image, alt }: Testimonial) {
   return (
-    <article className="group flex-shrink-0 w-[420px] h-[420px] bg-white border border-aztec/8 overflow-hidden flex flex-row transition-all duration-300 hover:shadow-xl">
+    <article className="group flex-shrink-0 w-[420px] h-auto md:h-[420px] bg-white border border-aztec/8 overflow-hidden flex flex-row transition-all duration-300 hover:shadow-xl">
       <div className="w-1/2 relative h-full overflow-hidden">
         <Image 
           src={image} alt={alt} fill 
@@ -131,7 +131,7 @@ function CardB({ name, location, quote, image, alt }: Testimonial) {
 // Variant C (square, 280px) — image-dominant top, quote below
 function CardC({ name, location, tag, quote, image, alt }: Testimonial) {
   return (
-    <article className="group flex-shrink-0 w-[280px] h-[480px] bg-white border border-aztec/8 overflow-hidden flex flex-col transition-all duration-300 hover:shadow-xl">
+    <article className="group flex-shrink-0 w-[280px] h-auto md:h-[480px] bg-white border border-aztec/8 overflow-hidden flex flex-col transition-all duration-300 hover:shadow-xl">
       <div className="h-[200px] relative overflow-hidden">
         <Image 
           src={image} alt={alt} fill 
@@ -161,7 +161,7 @@ function CardC({ name, location, tag, quote, image, alt }: Testimonial) {
 // Variant D (360px) — pure text with a bold yellow-green left accent bar, no image at all
 function CardD({ name, location, quote }: Testimonial) {
   return (
-    <article className="group flex-shrink-0 w-[360px] h-[450px] bg-white border border-aztec/8 overflow-hidden flex flex-col transition-all duration-300 hover:shadow-xl relative">
+    <article className="group flex-shrink-0 w-[360px] h-auto md:h-[450px] bg-white border border-aztec/8 overflow-hidden flex flex-col transition-all duration-300 hover:shadow-xl relative">
       <div className="absolute left-0 top-0 bottom-0 w-2 bg-yellow-green" />
       <div className="p-10 flex-1 flex flex-col justify-between">
         <div>
@@ -182,21 +182,21 @@ function CardD({ name, location, quote }: Testimonial) {
 
 export default function TestimonialsSection() {
   return (
-    <section className="bg-wild-sand py-20 md:py-32 overflow-hidden">
-      <div className="mx-auto max-w-[1450px] px-5 md:px-10 lg:px-20 mb-10 md:mb-16">
-        <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-6 lg:gap-12">
+    <section className="bg-wild-sand py-12 md:py-20 overflow-hidden">
+      <div className="mx-auto max-w-[1450px] px-4 sm:px-5 md:px-10 lg:px-20 mb-8 md:mb-12">
+        <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-3 lg:gap-12">
           <div className="max-w-2xl">
             <motion.span initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-              className="text-pine-green font-semibold uppercase tracking-widest text-sm mb-4 block">
+              className="text-pine-green font-semibold uppercase tracking-widest text-xs md:text-sm mb-3 md:mb-4 block">
               Our Clients
             </motion.span>
-            <ScrollReveal as="h2" enableBlur blurStrength={8} containerClassName="text-2xl md:text-4xl leading-[1.1] text-aztec">
+            <ScrollReveal as="h2" enableBlur blurStrength={8} containerClassName="text-[1.75rem] leading-[1.1] tracking-tight md:text-4xl lg:text-5xl text-aztec">
               Relied on by Companies &amp; Estates Globally
             </ScrollReveal>
           </div>
           <motion.p initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-            className="text-xanadu text-base md:text-lg max-w-sm leading-relaxed">
+            className="text-xanadu text-[15px] md:text-lg max-w-sm leading-relaxed">
             Join a distinguished network of global clients who trust Joseph.co to maintain their most valuable environments.
           </motion.p>
         </div>
@@ -204,8 +204,8 @@ export default function TestimonialsSection() {
 
       {/* Marquee — Layout breaks the grid with varying widths */}
       <div className="relative group">
-        <div className="overflow-hidden py-12">
-          <div className="flex w-max gap-12 px-12 
+        <div className="overflow-hidden py-2 md:py-12">
+          <div className="flex w-max items-start md:items-stretch gap-5 md:gap-12 px-5 md:px-12 
                           [animation:marqueeScroll_70s_linear_infinite]
                           hover:[animation-play-state:paused]
                           items-center">

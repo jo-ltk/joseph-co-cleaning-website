@@ -18,18 +18,18 @@ export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section className="bg-wild-sand py-16 md:py-24 px-5 md:px-10 lg:px-20 text-aztec">
+    <section className="bg-wild-sand py-12 md:py-20 px-4 sm:px-5 md:px-10 lg:px-20 text-aztec">
       <div className="mx-auto max-w-[1450px]">
-        <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-6 lg:gap-12 mb-10 md:mb-16">
+        <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-4 lg:gap-12 mb-8 md:mb-12">
           <div className="max-w-2xl">
-            <motion.span initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-pine-green font-semibold uppercase tracking-widest text-sm mb-4 block">
+            <motion.span initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-pine-green font-semibold uppercase tracking-widest text-xs md:text-sm mb-3 md:mb-4 block">
               FAQ
             </motion.span>
             <ScrollReveal
               as="h2"
               enableBlur={true}
               blurStrength={8}
-              containerClassName="text-2xl md:text-4xl leading-[1.1] text-aztec"
+              containerClassName="text-[1.75rem] leading-[1.1] tracking-tight md:text-4xl lg:text-5xl text-aztec"
             >
               Frequently Asked Questions
             </ScrollReveal>
@@ -39,7 +39,7 @@ export default function FaqSection() {
   whileInView={{ opacity: 1, y: 0 }}
   viewport={{ once: true, margin: "-50px" }}
   transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-  className="text-xanadu text-base md:text-lg max-w-sm leading-relaxed"
+  className="text-xanadu text-[15px] md:text-lg max-w-sm leading-relaxed"
 >
   Here are the top questions our clients ask before getting started.
 </motion.p>

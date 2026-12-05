@@ -40,7 +40,7 @@ const ease = "ease-[cubic-bezier(0.22,1,0.36,1)]";
  */
 export default function WhyChooseUs() {
   return (
-    <section className="relative overflow-hidden bg-aztec pt-16 text-wild-sand md:pt-28">
+    <section className="relative overflow-hidden bg-aztec pt-12 text-wild-sand md:pt-20">
       {/* Soft lime glow for depth */}
       <div
         aria-hidden
@@ -50,18 +50,18 @@ export default function WhyChooseUs() {
       <div className="relative px-5 md:px-10 lg:px-20">
         <div className="mx-auto max-w-[1450px]">
           {/* Header */}
-          <div className="mb-12 grid gap-8 md:mb-16 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div className="mb-8 grid gap-4 md:mb-12 lg:grid-cols-12 lg:items-end lg:gap-12">
             <div className="lg:col-span-8">
               <span
                 data-reveal
-                className="mb-5 flex items-center gap-3 text-sm font-semibold uppercase tracking-widest text-yellow-green"
+                className="mb-3 flex items-center gap-3 text-xs font-semibold md:mb-4 md:text-sm uppercase tracking-widest text-yellow-green"
               >
                 <span className="h-px w-10 bg-yellow-green" aria-hidden />
                 The Joseph.co Advantage
               </span>
               <ScrollReveal
                 as="h2"
-                containerClassName="max-w-3xl text-3xl leading-[1.05] tracking-tight text-white md:text-5xl lg:text-6xl"
+                containerClassName="max-w-3xl text-[1.75rem] leading-[1.1] tracking-tight md:text-4xl lg:text-5xl text-white"
               >
                 Why Discerning Clients Choose Our Services
               </ScrollReveal>
@@ -109,12 +109,12 @@ export default function WhyChooseUs() {
             </div>
 
             {/* Feature tiles */}
-            <div data-reveal-group className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7 lg:gap-5">
+            <div data-reveal-group className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:col-span-7 lg:gap-5">
               {points.map(({ title, description, Icon }, index) => (
                 <article
                   key={title}
                   data-reveal-item
-                  className="group relative flex min-h-[260px] flex-col justify-between overflow-hidden border border-white/10 bg-white/[0.03] p-7 md:p-8"
+                  className="group relative flex flex-col justify-between overflow-hidden border border-white/10 bg-white/[0.03] p-3.5 sm:p-6 md:min-h-[260px] md:p-8"
                 >
                   {/* Lime sweep on hover */}
                   <span
@@ -124,28 +124,28 @@ export default function WhyChooseUs() {
 
                   <div className="relative flex items-start justify-between">
                     <span
-                      className={`flex h-14 w-14 items-center justify-center border border-yellow-green/40 text-yellow-green transition-colors duration-500 group-hover:border-aztec/30 group-hover:text-aztec`}
+                      className={`flex h-9 w-9 items-center sm:h-14 sm:w-14 justify-center border border-yellow-green/40 text-yellow-green transition-colors duration-500 group-hover:border-aztec/30 group-hover:text-aztec`}
                     >
-                      <Icon size={30} weight="light" aria-hidden />
+                      <Icon weight="light" aria-hidden className="h-5 w-5 sm:h-[30px] sm:w-[30px]" />
                     </span>
                     <span
                       aria-hidden
-                      className="font-sans text-6xl font-semibold leading-none text-transparent transition-[-webkit-text-stroke-color] duration-500 [-webkit-text-stroke:1px_rgba(199,233,147,0.35)] group-hover:[-webkit-text-stroke:1px_rgba(17,32,37,0.35)] md:text-7xl"
+                      className="font-sans text-3xl font-semibold leading-none text-transparent sm:text-6xl transition-[-webkit-text-stroke-color] duration-500 [-webkit-text-stroke:1px_rgba(199,233,147,0.35)] group-hover:[-webkit-text-stroke:1px_rgba(17,32,37,0.35)] md:text-7xl"
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
 
-                  <div className="relative mt-10">
-                    <h3 className="mb-3 text-xl font-medium tracking-tight text-white transition-colors duration-500 group-hover:text-aztec md:text-2xl">
+                  <div className="relative mt-4 sm:mt-10">
+                    <h3 className="mb-1.5 text-[15px] font-medium leading-tight tracking-tight text-white sm:mb-3 sm:text-xl transition-colors duration-500 group-hover:text-aztec md:text-2xl">
                       {title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-xanadu transition-colors duration-500 group-hover:text-aztec/75 md:text-base">
+                    <p className="text-[12px] leading-snug text-xanadu sm:text-sm sm:leading-relaxed transition-colors duration-500 group-hover:text-aztec/75 md:text-base">
                       {description}
                     </p>
                     <span
                       aria-hidden
-                      className={`mt-6 block h-px w-8 origin-left bg-yellow-green transition-all duration-700 ${ease} group-hover:w-full group-hover:bg-aztec/40`}
+                      className={`mt-3 block h-px w-6 sm:mt-6 sm:w-8 origin-left bg-yellow-green transition-all duration-700 ${ease} group-hover:w-full group-hover:bg-aztec/40`}
                     />
                   </div>
                 </article>
@@ -155,9 +155,9 @@ export default function WhyChooseUs() {
         </div>
       </div>
 
-      {/* Outlined word band — continuous marquee, speeds up with scroll */}
-      <div aria-hidden className="mt-16 overflow-hidden border-t border-white/10 py-8 md:mt-24 md:py-10">
-        <div data-marquee="40" className="flex w-max items-center whitespace-nowrap">
+      {/* Outlined word band — continuous CSS marquee (always runs, incl. touch) */}
+      <div aria-hidden className="mt-10 overflow-hidden border-t border-white/10 py-6 md:mt-24 md:py-10">
+        <div className="flex w-max items-center whitespace-nowrap [animation:marqueeScroll_28s_linear_infinite] will-change-transform">
           {[...points, ...points].map(({ title }, i) => (
             <span key={i} className="flex items-center gap-10 pr-10 md:gap-14 md:pr-14">
               <span className="text-5xl font-medium tracking-tight text-transparent [-webkit-text-stroke:1px_rgba(246,246,246,0.22)] md:text-7xl lg:text-8xl">

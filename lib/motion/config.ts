@@ -25,29 +25,29 @@ export const MOTION = {
   },
 
   duration: {
-    text: 1.2, // heading word rise
-    image: 1.6, // image scale-down reveal
-    fade: 1.1, // section fade-up
-    reduced: 0.6, // opacity-only fades when prefers-reduced-motion
+    text: 0.7, // heading word rise
+    image: 0.9, // image scale-down reveal
+    fade: 0.5, // section fade-up
+    reduced: 0.3, // opacity-only fades when prefers-reduced-motion
   },
 
   stagger: {
-    words: 0.045,
+    words: 0.03,
     lines: 0.12,
-    items: 0.08,
+    items: 0.06,
   },
 
   /** Vertical travel (px) for fade-ups. */
   distance: {
-    fade: 28,
-    item: 20,
+    fade: 20,
+    item: 16,
   },
 
   /** ScrollTrigger start positions. */
   start: {
-    text: "top 88%",
-    image: "top 85%",
-    fade: "top 92%",
+    text: "top 95%",
+    image: "top 95%",
+    fade: "top 98%",
   },
 
   parallax: {

@@ -34,18 +34,18 @@ export default function ProcessSection() {
   );
 
   return (
-    <section ref={sectionRef} className="bg-wild-sand pt-16 pb-6 md:pt-24 md:pb-8 px-5 md:px-10 lg:px-20 overflow-hidden">
+    <section ref={sectionRef} className="bg-wild-sand pt-12 pb-4 md:pt-20 md:pb-8 px-4 sm:px-5 md:px-10 lg:px-20 overflow-hidden">
       <div className="mx-auto max-w-[1450px]">
-        <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-6 lg:gap-12 mb-10 md:mb-16">
+        <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-3 lg:gap-12 mb-8 md:mb-12">
           <div className="max-w-2xl">
-            <motion.span initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-pine-green font-semibold uppercase tracking-widest text-sm mb-4 block">
+            <motion.span initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-pine-green font-semibold uppercase tracking-widest text-xs md:text-sm mb-3 md:mb-4 block">
               Our Methodology
             </motion.span>
             <ScrollReveal
               as="h2"
               enableBlur={true}
               blurStrength={8}
-              containerClassName="text-2xl md:text-4xl leading-[1.1] text-aztec"
+              containerClassName="text-[1.75rem] leading-[1.1] tracking-tight md:text-4xl lg:text-5xl text-aztec"
             >
               A Seamless Experience From Start to Finish
             </ScrollReveal>
@@ -55,15 +55,15 @@ export default function ProcessSection() {
   whileInView={{ opacity: 1, y: 0 }}
   viewport={{ once: true }}
   transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-  className="text-xanadu text-base md:text-lg max-w-sm leading-relaxed"
+  className="text-xanadu text-[15px] md:text-lg max-w-sm leading-relaxed"
 >
   Four simple steps from booking to completion. Our proven methodology ensures consistent, premium results every time.
 </motion.p>
         </div>
 
-        <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-16 lg:gap-x-8 relative">
+        <div ref={gridRef} className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-6 md:gap-y-16 lg:gap-x-8 relative">
           {steps.map((step, index) => (
-            <div key={step.title} data-process-step className="relative flex flex-col items-center group">
+            <div key={step.title} data-process-step className="relative flex flex-col items-center group rounded-2xl bg-white/60 p-3 md:bg-transparent md:p-0">
               {index < steps.length - 1 && (
                 <div className="pointer-events-none absolute right-[-25%] top-[12px] hidden text-xanadu lg:block z-0 opacity-40">
                   <svg data-process-connector viewBox="0 0 170 52" aria-hidden="true" className="h-[52px] w-[150px]" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
@@ -72,14 +72,14 @@ export default function ProcessSection() {
                   </svg>
                 </div>
               )}
-              <motion.div whileHover={{ y: -5, scale: 1.02 }} transition={{ type: "spring", stiffness: 400, damping: 10 }} className="flex h-[74px] w-[156px] items-center justify-center rounded-full bg-yellow-green text-aztec mb-6 shadow-sm relative z-10">
+              <motion.div whileHover={{ y: -5, scale: 1.02 }} transition={{ type: "spring", stiffness: 400, damping: 10 }} className="flex h-[50px] w-[100px] items-center justify-center rounded-full bg-yellow-green text-aztec mb-3 md:h-[74px] md:w-[156px] md:mb-6 shadow-sm relative z-10">
                 <motion.div animate={{ rotate: [0, 5, -5, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: index * 0.5 }}>
                   {step.icon}
                 </motion.div>
-                <div className="absolute -top-1 -right-1 w-8 h-8 rounded-full bg-aztec text-yellow-green text-sm font-bold flex items-center justify-center">{step.number}</div>
+                <div className="absolute -top-1 -right-1 w-6 h-6 md:w-8 md:h-8 rounded-full bg-aztec text-yellow-green text-[11px] md:text-sm font-bold flex items-center justify-center">{step.number}</div>
               </motion.div>
-              <h3 className="text-xl md:text-2xl leading-[1.1] text-center font-medium mb-3 text-aztec">{step.title}</h3>
-              <p className="max-w-[280px] text-center text-base text-xanadu leading-relaxed">{step.description}</p>
+              <h3 className="text-base md:text-2xl leading-[1.1] text-center font-medium mb-1.5 md:mb-3 text-aztec">{step.title}</h3>
+              <p className="max-w-[280px] text-center text-[12px] leading-snug md:text-base md:leading-relaxed text-xanadu">{step.description}</p>
             </div>
           ))}
         </div>

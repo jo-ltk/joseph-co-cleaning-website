@@ -84,7 +84,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={jsonLdScript(globalSchemas)}
         />
         <MotionProvider>
-          <main className="relative w-full overflow-x-hidden">
+          <main className="relative w-full overflow-x-clip">
             {children}
           </main>
           <PresentationRouteExtras />

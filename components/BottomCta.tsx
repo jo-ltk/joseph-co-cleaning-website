@@ -19,7 +19,7 @@ export default function BottomCta() {
   const imageRef = useRef<HTMLDivElement>(null);
 
   return (
-    <section data-own-burst className="lime-plus-pattern relative overflow-hidden py-24 !pb-0 text-aztec">
+    <section data-own-burst className="lime-plus-pattern relative overflow-hidden py-14 md:py-24 !pb-0 text-aztec">
       <div className="relative mx-auto flex max-w-[1450px] flex-col items-center px-5 md:px-10 lg:px-20 text-center">
         <motion.div initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.1 }} className="z-30 mt-8">
           <ScrollReveal

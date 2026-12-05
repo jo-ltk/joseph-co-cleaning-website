@@ -14,7 +14,7 @@
 
 html {
   scroll-behavior: initial;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Lenis recommended CSS */
@@ -79,7 +79,7 @@ body {
   color: var(--color-aztec);
   font-family: var(--font-inter), sans-serif;
   font-size: 1rem;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a {
@@ -242,4 +242,78 @@ summary::-webkit-details-marker {
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: thin; /* Firefox */
   scrollbar-color: rgba(17, 32, 37, 0.1) transparent;
+}
+
+/* ── Before/after handle nudge (stops after first interaction) ─────────────── */
+@keyframes ba-nudge {
+  0%, 60%, 100% { translate: 0 0; }
+  70% { translate: -5px 0; }
+  85% { translate: 5px 0; }
+}
+.ba-nudge { animation: ba-nudge 2.8s ease-in-out 1s infinite; }
+
+/* ── Stacking cards on scroll (pure CSS) ─────────────────────────────────────
+   Each card is sticky with a slightly lower `top` than the previous one, so the next
+   card slides up and over it. Where scroll-driven animations are supported, cards that
+   are covered recede (scale down from the top edge) for depth. No JS, no scroll locking.
+   Set --i (1-based) on each card and --n on the list. */
+.stack-list {
+  --stack-top: 5.5rem;
+  --stack-step: 0.875rem;
+  display: grid;
+  gap: 1rem;
+  view-timeline-name: --stack;
+  padding-bottom: calc((var(--n) - 1) * var(--stack-step));
+}
+.stack-card {
+  position: sticky;
+  top: calc(var(--stack-top) + (var(--i) - 1) * var(--stack-step));
+}
+.stack-card__inner {
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+@media (min-width: 1024px) {
+  .stack-list { --stack-top: 7rem; --stack-step: 1.5rem; gap: 2rem; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stack-card__inner {
+      animation: stack-recede linear forwards;
+      animation-timeline: --stack;
+      animation-range:
+        exit-crossing calc((var(--i) - 1) / var(--n) * 100%)
+        exit-crossing calc(var(--i) / var(--n) * 100%);
+    }
+  }
+}
+@keyframes stack-recede {
+  to { transform: scale(calc(1 - (var(--n) - var(--i)) * 0.04)); filter: brightness(0.94); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ba-nudge { animation: none; }
+  .stack-card { position: relative; top: auto; }
+}
+
+/* ── Rotating word (hero). Keyframes assume 4 words: each owns 25% of the loop. ── */
+.rotating-word {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-block: 0.08em 0.14em;
+  margin-block: -0.08em -0.14em;
+}
+.rotating-word__item {
+  grid-area: 1 / 1;
+  animation: rw-cycle var(--rw-dur) cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+  animation-delay: calc(var(--rw-i) * var(--rw-dur) / var(--rw-count));
+}
+@keyframes rw-cycle {
+  0% { transform: translateY(105%); opacity: 0; }
+  4%, 23% { transform: translateY(0); opacity: 1; }
+  27%, 100% { transform: translateY(-105%); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rotating-word__item { animation: none; }
+  .rotating-word__item:not(:nth-child(2)) { visibility: hidden; }
 }

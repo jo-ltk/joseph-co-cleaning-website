@@ -131,21 +131,21 @@ export default function RecentProjectsSection() {
   const { trackRef, barRef, active, onScroll, page } = useGalleryTrack();
 
   return (
-    <section className="overflow-hidden bg-white pb-16 pt-16 text-aztec md:pb-28 md:pt-24">
+    <section className="overflow-hidden bg-white py-12 text-aztec md:py-20">
       {/* Header */}
-      <div className="px-5 md:px-10 lg:px-20">
-        <div className="mx-auto mb-12 grid max-w-[1450px] gap-8 md:mb-16 lg:grid-cols-12 lg:items-end lg:gap-12">
+      <div className="px-4 sm:px-5 md:px-10 lg:px-20">
+        <div className="mx-auto mb-8 grid max-w-[1450px] gap-3 md:mb-12 md:gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="lg:col-span-8">
             <span
               data-reveal
-              className="mb-5 flex items-center gap-3 text-sm font-semibold uppercase tracking-widest text-pine-green"
+              className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-pine-green md:mb-4 md:text-sm"
             >
               <span className="h-px w-10 bg-pine-green" aria-hidden />
               Portfolio Highlights
             </span>
             <ScrollReveal
               as="h2"
-              containerClassName="max-w-3xl text-3xl leading-[1.05] tracking-tight text-aztec md:text-5xl lg:text-6xl"
+              containerClassName="max-w-3xl text-[1.75rem] leading-[1.1] tracking-tight md:text-4xl lg:text-5xl text-aztec"
             >
               Signature Results, Global Standards
             </ScrollReveal>
@@ -153,7 +153,7 @@ export default function RecentProjectsSection() {
           <p
             data-reveal
             data-reveal-delay="0.15"
-            className="max-w-sm border-t border-pine-green/30 pt-5 text-base leading-relaxed text-xanadu md:text-lg lg:col-span-4 lg:justify-self-end"
+            className="max-w-sm text-[15px] leading-relaxed text-xanadu md:border-t md:border-pine-green/30 md:pt-5 md:text-lg lg:col-span-4 lg:justify-self-end"
           >
             Explore our portfolio of high-end penthouses, corporate headquarters, and luxury estates maintained to the Joseph.co standard.
           </p>
@@ -165,7 +165,7 @@ export default function RecentProjectsSection() {
         ref={trackRef}
         onScroll={onScroll}
         data-reveal-group
-        className="flex cursor-grab snap-x snap-mandatory items-start gap-4 overflow-x-auto pb-6 pl-5 pr-5 scroll-pl-5 [scrollbar-width:none] md:gap-6 md:pl-10 md:scroll-pl-10 lg:pl-20 lg:scroll-pl-20 xl:pl-[max(5rem,calc((100vw-1450px)/2))] xl:scroll-pl-[max(5rem,calc((100vw-1450px)/2))] [&::-webkit-scrollbar]:hidden"
+        className="flex cursor-grab snap-x snap-mandatory items-start gap-4 overflow-x-auto pb-4 pl-4 pr-4 scroll-pl-4 md:pb-6 [scrollbar-width:none] md:gap-6 md:pl-10 md:scroll-pl-10 lg:pl-20 lg:scroll-pl-20 xl:pl-[max(5rem,calc((100vw-1450px)/2))] xl:scroll-pl-[max(5rem,calc((100vw-1450px)/2))] [&::-webkit-scrollbar]:hidden"
       >
         {projects.map((project, index) => (
           <Link
@@ -175,7 +175,7 @@ export default function RecentProjectsSection() {
             data-reveal-item
             draggable={false}
             aria-label={`View ${project.title}`}
-            className={`group relative block w-[78vw] shrink-0 snap-start sm:w-[46vw] lg:w-[30vw] xl:w-[400px] ${index % 2 === 1 ? "md:mt-14" : ""}`}
+            className={`group relative block w-[58vw] max-w-[260px] shrink-0 snap-start sm:w-[46vw] sm:max-w-none lg:w-[30vw] xl:w-[400px] ${index % 2 === 1 ? "md:mt-14" : ""}`}
           >
             <div className="relative aspect-[4/5] overflow-hidden bg-[#d9d9d2]">
               <Image
@@ -193,7 +193,7 @@ export default function RecentProjectsSection() {
               </span>
 
               <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
-                <h3 className="mb-4 text-xl font-medium leading-tight tracking-tight text-white md:text-2xl">
+                <h3 className="mb-2 text-base font-medium md:mb-4 md:text-xl leading-tight tracking-tight text-white md:text-2xl">
                   {project.title}
                 </h3>
                 <span
@@ -209,7 +209,7 @@ export default function RecentProjectsSection() {
       </div>
 
       {/* Controls */}
-      <div className="px-5 md:px-10 lg:px-20">
+      <div className="px-4 sm:px-5 md:px-10 lg:px-20">
         <div className="mx-auto flex max-w-[1450px] flex-wrap items-center gap-6 md:gap-10">
           <span className="font-sans text-sm font-bold tabular-nums tracking-[.2em] text-aztec">
             {pad(active + 1)} <span className="text-aztec/30">/ {pad(projects.length)}</span>

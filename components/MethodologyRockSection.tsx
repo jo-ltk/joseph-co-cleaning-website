@@ -11,7 +11,7 @@ export default function MethodologyRockSection() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="overflow-hidden bg-white px-6 py-16 md:px-12 lg:px-24">
+    <section className="overflow-hidden bg-white px-4 py-12 sm:px-5 md:px-10 md:py-20 lg:px-20">
       <motion.div
         initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
         whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
@@ -91,7 +91,7 @@ export default function MethodologyRockSection() {
               as="h2"
               enableBlur={true}
               blurStrength={8}
-              containerClassName="text-2xl md:text-4xl leading-[1.1] text-aztec"
+              containerClassName="text-[1.75rem] leading-[1.1] tracking-tight md:text-4xl lg:text-5xl text-aztec"
             >
               Even cavemen knew dirt is embarrassing.
             </ScrollReveal>

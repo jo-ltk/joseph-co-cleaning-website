@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { Calculator } from "@phosphor-icons/react";
 import Button, { ButtonLink } from "./ui/Button";
 import IconButton from "./ui/IconButton";
+import RotatingWord from "./RotatingWord";
 import { useMotion } from "@/lib/motion/useMotion";
 import { heroIntro, heroParallax } from "@/lib/motion/animations";
 
@@ -45,7 +46,7 @@ export default function Hero() {
           Top: image (~58vh) with heading bleeding over edge
           Bottom: white panel with description + CTAs
       ═══════════════════════════════════════════════ */}
-      <section ref={mobileRef} className="md:hidden flex flex-col min-h-[100dvh] bg-white overflow-hidden">
+      <section ref={mobileRef} className="md:hidden flex flex-col min-h-[100svh] bg-white overflow-hidden">
 
         {/* Image zone — tall enough to contain the full heading */}
         <div className="relative w-full shrink-0 overflow-hidden" style={{ height: "72dvh" }}>
@@ -88,7 +89,7 @@ export default function Hero() {
                 textShadow: "0 2px 24px rgba(0,0,0,0.22)",
               }}
             >
-              True Comfort<br />
+              True <RotatingWord words={["Comfort", "Shine", "Calm", "Peace"]} className="text-yellow-green" /><br />
               Always Begins<br />
               When We Clean
             </h1>
@@ -187,7 +188,7 @@ export default function Hero() {
                 textShadow: "0 10px 50px rgba(0,0,0,0.2), 0 20px 80px rgba(0,0,0,0.15)",
               }}
             >
-              True Comfort <br />
+              True <RotatingWord words={["Comfort", "Shine", "Calm", "Peace"]} className="text-yellow-green" /> <br />
               Always Begins <br />
               <span>When We Clean</span>
             </h1>

@@ -27,7 +27,7 @@ async function LatestUpdatesContent() {
   return (
     <section
       id="behind-the-build"
-      className="scroll-mt-24 bg-aztec py-16 md:py-24 px-5 md:px-10 lg:px-20 text-white"
+      className="scroll-mt-24 bg-aztec py-12 md:py-20 px-4 sm:px-5 md:px-10 lg:px-20 text-white"
     >
       <div className="mx-auto max-w-[1450px]">
         <LatestUpdatesIntro />

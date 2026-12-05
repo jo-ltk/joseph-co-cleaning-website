@@ -9,6 +9,7 @@ import {
   Clock,
   Star,
 } from "@phosphor-icons/react/dist/ssr";
+import type { CSSProperties } from "react";
 import ScrollReveal from "./ScrollReveal";
 
 type Plan = {
@@ -83,18 +84,18 @@ function PricingCard({ plan, index }: { plan: Plan; index: number }) {
   const popular = plan.popular;
 
   return (
+    <li className="stack-card" style={{ "--i": index + 1 } as CSSProperties}>
     <article
-      data-reveal-item
-      className={`group relative flex flex-col overflow-hidden border transition-[transform,box-shadow] duration-700 ${ease} hover:-translate-y-2 ${
+      className={`stack-card__inner group relative flex flex-col overflow-hidden border transition-shadow duration-500 ${ease} ${
         popular
           ? "border-yellow-green/30 bg-aztec text-white shadow-[0_40px_90px_-30px_rgba(17,32,37,0.6)]"
-          : "border-aztec/10 bg-white text-aztec shadow-[0_20px_60px_-30px_rgba(17,32,37,0.18)] hover:shadow-[0_30px_70px_-30px_rgba(17,32,37,0.3)]"
+          : "border-aztec/10 bg-white text-aztec shadow-[0_-12px_40px_-20px_rgba(17,32,37,0.22)] hover:shadow-[0_-12px_50px_-18px_rgba(17,32,37,0.32)]"
       }`}
     >
       {/* Top rule: grows to full width on hover */}
       <span
         aria-hidden
-        className={`absolute inset-x-0 top-0 h-1 origin-left transition-transform duration-700 ${ease} ${
+        className={`absolute inset-x-0 top-0 h-1 origin-left transition-transform duration-500 ${ease} ${
           popular ? "scale-x-100 bg-yellow-green" : "scale-x-[0.18] bg-pine-green group-hover:scale-x-100"
         }`}
       />
@@ -105,15 +106,15 @@ function PricingCard({ plan, index }: { plan: Plan; index: number }) {
         />
       )}
 
-      <div className="relative flex flex-1 flex-col p-7 md:p-9">
-        <div className="mb-8 flex items-start justify-between gap-4">
+      <div className="relative flex flex-1 flex-col p-5 sm:p-6 lg:p-8">
+        <div className="mb-4 flex items-start justify-between gap-4">
           <div>
             <p
-              className={`mb-2 font-sans text-[10px] font-bold uppercase tracking-[.22em] ${popular ? "text-yellow-green" : "text-pine-green"}`}
+              className={`mb-1 font-sans text-[10px] font-bold uppercase tracking-[.22em] ${popular ? "text-yellow-green" : "text-pine-green"}`}
             >
               {plan.tagline}
             </p>
-            <h3 className={`text-2xl font-medium tracking-tight md:text-[1.75rem] ${popular ? "text-white" : "text-aztec"}`}>
+            <h3 className={`text-xl font-medium tracking-tight sm:text-2xl ${popular ? "text-white" : "text-aztec"}`}>
               {plan.name}
             </h3>
           </div>
@@ -125,7 +126,7 @@ function PricingCard({ plan, index }: { plan: Plan; index: number }) {
           ) : (
             <span
               aria-hidden
-              className="font-sans text-5xl font-semibold leading-none text-transparent [-webkit-text-stroke:1px_rgba(17,32,37,0.18)]"
+              className="font-sans text-4xl font-semibold leading-none text-transparent [-webkit-text-stroke:1px_rgba(17,32,37,0.18)] lg:text-5xl"
             >
               {String(index + 1).padStart(2, "0")}
             </span>
@@ -133,14 +134,14 @@ function PricingCard({ plan, index }: { plan: Plan; index: number }) {
         </div>
 
         {/* Price */}
-        <div className={`mb-6 flex items-end gap-1.5 border-b pb-8 ${popular ? "border-white/10" : "border-aztec/10"}`}>
+        <div className={`mb-4 flex items-end gap-1.5 border-b pb-4 lg:pb-6 ${popular ? "border-white/10" : "border-aztec/10"}`}>
           {plan.prefix && (
             <span className={`mb-2 font-sans text-[10px] font-bold uppercase tracking-[.2em] ${popular ? "text-white/45" : "text-aztec/45"}`}>
               From
             </span>
           )}
           <span className={`mb-2 text-2xl font-semibold ${popular ? "text-yellow-green" : "text-pine-green"}`}>£</span>
-          <span className={`text-6xl font-semibold leading-[0.85] tracking-tighter md:text-7xl ${popular ? "text-white" : "text-aztec"}`}>
+          <span className={`text-5xl font-semibold leading-[0.85] tracking-tighter lg:text-6xl ${popular ? "text-white" : "text-aztec"}`}>
             {plan.price}
           </span>
           {plan.unit && (
@@ -150,19 +151,19 @@ function PricingCard({ plan, index }: { plan: Plan; index: number }) {
           )}
         </div>
 
-        <p className={`mb-7 font-sans text-sm leading-relaxed ${popular ? "text-white/70" : "text-xanadu"}`}>
+        <p className={`mb-4 font-sans text-sm leading-relaxed ${popular ? "text-white/70" : "text-xanadu"}`}>
           {plan.description}
         </p>
 
-        <ul className="mb-9 flex-1 space-y-3.5">
+        <ul className="mb-5 grid flex-1 grid-cols-1 gap-x-4 gap-y-2 min-[400px]:grid-cols-2 lg:mb-7">
           {plan.features.map((feature) => (
-            <li key={feature} className="flex items-start gap-3">
+            <li key={feature} className="flex items-start gap-2">
               <span
-                className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center ${popular ? "bg-yellow-green/15 text-yellow-green" : "bg-pine-green/10 text-pine-green"}`}
+                className={`mt-px flex h-4 w-4 shrink-0 items-center justify-center ${popular ? "bg-yellow-green/15 text-yellow-green" : "bg-pine-green/10 text-pine-green"}`}
               >
                 <Check size={12} weight="bold" aria-hidden />
               </span>
-              <span className={`font-sans text-sm font-medium leading-snug ${popular ? "text-white/85" : "text-aztec/80"}`}>
+              <span className={`font-sans text-[13px] font-medium leading-snug ${popular ? "text-white/85" : "text-aztec/80"}`}>
                 {feature}
               </span>
             </li>
@@ -172,7 +173,7 @@ function PricingCard({ plan, index }: { plan: Plan; index: number }) {
         <button
           type="button"
           onClick={openEstimate}
-          className={`group/btn flex h-14 w-full items-center justify-between px-6 font-sans text-sm font-bold transition-colors duration-300 ${
+          className={`group/btn flex h-12 w-full items-center justify-between px-6 font-sans text-sm font-bold transition-colors duration-300 ${
             popular
               ? "bg-yellow-green text-aztec hover:bg-white"
               : "border border-aztec/15 text-aztec hover:border-aztec hover:bg-aztec hover:text-yellow-green"
@@ -186,26 +187,28 @@ function PricingCard({ plan, index }: { plan: Plan; index: number }) {
         </button>
       </div>
     </article>
+    </li>
   );
 }
 
 export default function PricingSection() {
   return (
-    <section className="relative overflow-hidden border-t border-aztec/8 bg-wild-sand px-5 pb-16 pt-16 md:px-10 md:pb-28 md:pt-24 lg:px-20">
+    <section className="relative overflow-clip border-t border-aztec/8 bg-wild-sand px-4 py-12 sm:px-5 md:px-10 md:py-20 lg:px-20">
       <div className="relative mx-auto max-w-[1450px]">
         {/* Header */}
-        <div className="mb-12 grid gap-8 md:mb-16 lg:grid-cols-12 lg:items-end lg:gap-12">
-          <div className="lg:col-span-8">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="flex flex-col gap-4 lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+          <div>
             <span
               data-reveal
-              className="mb-5 flex items-center gap-3 font-sans text-sm font-semibold uppercase tracking-widest text-pine-green"
+              className="mb-3 flex items-center gap-3 font-sans text-xs font-semibold md:mb-4 md:text-sm uppercase tracking-widest text-pine-green"
             >
               <span className="h-px w-10 bg-pine-green" aria-hidden />
               Investment in Excellence
             </span>
             <ScrollReveal
               as="h2"
-              containerClassName="max-w-3xl text-3xl leading-[1.05] tracking-tight text-aztec md:text-5xl lg:text-6xl"
+              containerClassName="max-w-3xl text-[1.75rem] leading-[1.1] tracking-tight md:text-4xl lg:text-5xl text-aztec"
             >
               Transparent Pricing, Pristine Standards
             </ScrollReveal>
@@ -213,26 +216,27 @@ export default function PricingSection() {
           <p
             data-reveal
             data-reveal-delay="0.15"
-            className="max-w-sm border-t border-pine-green/30 pt-5 text-base leading-relaxed text-xanadu md:text-lg lg:col-span-4 lg:justify-self-end"
+            className="max-w-sm text-[15px] leading-relaxed text-xanadu md:text-lg lg:border-t lg:border-pine-green/30 lg:pt-5"
           >
             Three clear packages — pick what fits, then get a tailored quote for your
             property in minutes.
           </p>
         </div>
 
-        {/* Plans */}
-        <div data-reveal-group className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-3 lg:gap-6">
+        {/* Plans — stack over each other on scroll (see .stack-list in globals.css) */}
+        <ol className="stack-list lg:col-span-7" style={{ "--n": plans.length } as CSSProperties}>
           {plans.map((plan, index) => (
             <PricingCard key={plan.name} plan={plan} index={index} />
           ))}
+        </ol>
         </div>
 
         {/* Assurance bar */}
         <div
           data-reveal
-          className="mt-6 flex flex-col gap-6 bg-aztec p-6 text-white md:flex-row md:items-center md:justify-between md:px-9 md:py-7 lg:mt-8"
+          className="mt-6 flex flex-col gap-4 bg-aztec p-5 text-white md:flex-row md:items-center md:justify-between md:px-9 md:py-6 lg:mt-10"
         >
-          <ul className="flex flex-wrap gap-x-8 gap-y-4">
+          <ul className="flex flex-wrap gap-x-6 gap-y-3">
             {assurances.map(({ label, icon: Icon }) => (
               <li
                 key={label}
@@ -248,7 +252,7 @@ export default function PricingSection() {
           <button
             type="button"
             onClick={openEstimate}
-            className="group inline-flex h-12 items-center gap-3 self-start bg-yellow-green px-6 font-sans text-sm font-bold text-aztec transition-colors hover:bg-white md:self-center"
+            className="group inline-flex h-12 w-full items-center justify-center gap-3 md:w-auto bg-yellow-green px-6 font-sans text-sm font-bold text-aztec transition-colors hover:bg-white md:self-center"
           >
             <Calculator size={20} weight="bold" aria-hidden />
             Get an instant estimate

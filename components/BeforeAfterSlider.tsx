@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useState, useRef, useEffect, useCallback } from "react";
+import { useCallback, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react/dist/ssr";
 
 interface BeforeAfterSliderProps {
@@ -18,6 +17,15 @@ interface BeforeAfterSliderProps {
   sizes?: string;
 }
 
+const clamp = (n: number) => Math.min(100, Math.max(0, n));
+
+/**
+ * Before/after comparison.
+ * - Pointer events cover mouse, touch and pen with one code path.
+ * - `touch-action: pan-y` hands vertical swipes to the browser, so the page keeps scrolling;
+ *   only horizontal drags move the divider.
+ * - Position lives in a CSS variable, so dragging never re-renders React.
+ */
 export default function BeforeAfterSlider({
   beforeImage,
   afterImage,
@@ -28,131 +36,106 @@ export default function BeforeAfterSlider({
   className = "aspect-[16/9] rounded-2xl border border-aztec/10",
   sizes = "(max-width: 1024px) 100vw, 50vw",
 }: BeforeAfterSliderProps) {
-  const [sliderPosition, setSliderPosition] = useState(50);
-  const [isDragging, setIsDragging] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const handleRef = useRef<HTMLDivElement>(null);
+  const posRef = useRef(50);
+  const dragging = useRef(false);
+  const [touched, setTouched] = useState(false);
 
-  const handleMove = useCallback((clientX: number) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
-    const percent = (x / rect.width) * 100;
-    setSliderPosition(percent);
+  const setPos = useCallback((value: number) => {
+    posRef.current = clamp(value);
+    rootRef.current?.style.setProperty("--pos", `${posRef.current}%`);
+    handleRef.current?.setAttribute("aria-valuenow", String(Math.round(posRef.current)));
   }, []);
 
-  const handleMouseDown = () => setIsDragging(true);
-  const handleMouseUp = () => setIsDragging(false);
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isDragging) return;
-    handleMove(e.clientX);
+  const moveTo = (clientX: number) => {
+    const rect = rootRef.current?.getBoundingClientRect();
+    if (rect && rect.width) setPos(((clientX - rect.left) / rect.width) * 100);
   };
 
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (!isDragging) return;
-    handleMove(e.touches[0].clientX);
-  };
-
-  useEffect(() => {
-    const handleGlobalMouseUp = () => setIsDragging(false);
-    const handleGlobalMouseMove = (e: MouseEvent) => {
-      if (isDragging) {
-        handleMove(e.clientX);
-      }
-    };
-
-    if (isDragging) {
-      window.addEventListener("mouseup", handleGlobalMouseUp);
-      window.addEventListener("mousemove", handleGlobalMouseMove);
+  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    dragging.current = true;
+    setTouched(true);
+    // Touch: wait for the first move so a vertical swipe can still become a page scroll.
+    if (e.pointerType === "mouse") {
+      e.currentTarget.setPointerCapture(e.pointerId);
+      moveTo(e.clientX);
     }
+  };
 
-    return () => {
-      window.removeEventListener("mouseup", handleGlobalMouseUp);
-      window.removeEventListener("mousemove", handleGlobalMouseMove);
-    };
-  }, [isDragging, handleMove]);
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (!dragging.current) return;
+    if (!e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.setPointerCapture(e.pointerId);
+    moveTo(e.clientX);
+  };
+
+  const stop = () => {
+    dragging.current = false;
+  };
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const step = e.shiftKey ? 10 : 2;
+    const next =
+      e.key === "ArrowLeft" ? posRef.current - step
+      : e.key === "ArrowRight" ? posRef.current + step
+      : e.key === "Home" ? 0
+      : e.key === "End" ? 100
+      : null;
+    if (next === null) return;
+    e.preventDefault();
+    setTouched(true);
+    setPos(next);
+  };
 
   return (
-    <div 
-      ref={containerRef}
-      className={`group relative w-full cursor-col-resize select-none overflow-hidden ${className}`}
-      onMouseDown={handleMouseDown}
-      onTouchStart={handleMouseDown}
-      onTouchMove={handleTouchMove}
-      onMouseMove={handleMouseMove}
+    <div
+      ref={rootRef}
+      className={`ba-slider group relative w-full cursor-ew-resize select-none overflow-hidden ${className}`}
+      style={{ "--pos": "50%", touchAction: "pan-y" } as CSSProperties}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={stop}
+      onPointerCancel={stop}
+      onLostPointerCapture={stop}
     >
-      {/* After Image (Background) */}
-      <div className="absolute inset-0">
-        <Image
-          src={afterImage}
-          alt={afterAlt}
-          fill
-          sizes={sizes}
-          className="object-cover"
-          draggable={false}
-        />
-        {afterLabel && (
-          <div className="absolute top-4 right-4 bg-aztec/60 backdrop-blur-md text-white px-3 py-1 rounded-full text-sm font-medium tracking-wide z-10">
-            {afterLabel}
-          </div>
-        )}
+      {/* After (base layer) */}
+      <Image src={afterImage} alt={afterAlt} fill sizes={sizes} className="pointer-events-none object-cover" draggable={false} />
+
+      {/* Before (clipped to the divider) */}
+      <div className="absolute inset-0 z-10" style={{ clipPath: "inset(0 calc(100% - var(--pos)) 0 0)" }}>
+        <Image src={beforeImage} alt={beforeAlt} fill sizes={sizes} className="pointer-events-none object-cover" draggable={false} />
       </div>
 
-      {/* Before Image (Clipped) */}
-      <div 
-        className="absolute inset-0 z-10"
-        style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
-      >
-        <Image
-          src={beforeImage}
-          alt={beforeAlt}
-          fill
-          sizes={sizes}
-          className="object-cover"
-          draggable={false}
-        />
-        {beforeLabel && (
-          <div className="absolute top-4 left-4 bg-white/60 backdrop-blur-md text-aztec px-3 py-1 rounded-full text-sm font-medium tracking-wide z-10">
-            {beforeLabel}
-          </div>
-        )}
-      </div>
+      {beforeLabel && (
+        <span className="pointer-events-none absolute left-3 top-3 z-20 rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-aztec backdrop-blur-sm md:left-4 md:top-4 md:text-xs">
+          {beforeLabel}
+        </span>
+      )}
+      {afterLabel && (
+        <span className="pointer-events-none absolute right-3 top-3 z-20 rounded-full bg-aztec/70 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white backdrop-blur-sm md:right-4 md:top-4 md:text-xs">
+          {afterLabel}
+        </span>
+      )}
 
-      {/* Slider Line & Handle */}
-      <div 
-        className="absolute top-0 bottom-0 z-30 w-1 bg-white shadow-[0_0_20px_rgba(0,0,0,0.3)] pointer-events-none"
-        style={{ left: `${sliderPosition}%` }}
-      >
-        {/* Handle Anchor */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-0 h-0 flex items-center justify-center">
-          
-          {/* Animated Glow */}
-          <motion.div 
-            animate={{ 
-              scale: [1, 1.6],
-              opacity: [0.4, 0]
-            }}
-            transition={{ 
-              duration: 2, 
-              repeat: Infinity,
-              ease: "easeOut"
-            }}
-            className="absolute w-12 h-12 rounded-full bg-white"
-          />
-
-          {/* Main Handle Circle */}
-          <div className="w-14 h-14 bg-white rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.16)] border border-aztec/5 flex items-center justify-center transition-transform group-hover:scale-110 active:scale-95 pointer-events-auto">
-            <div className="flex items-center gap-1 text-aztec">
-              <CaretLeft size={20} weight="bold" className="translate-x-0.5" />
-              <CaretRight size={20} weight="bold" className="-translate-x-0.5" />
-            </div>
-          </div>
+      {/* Divider + handle */}
+      <div className="pointer-events-none absolute inset-y-0 z-30 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_12px_rgba(0,0,0,0.35)]" style={{ left: "var(--pos)" }}>
+        <div
+          ref={handleRef}
+          role="slider"
+          tabIndex={0}
+          aria-label="Compare before and after"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={50}
+          onKeyDown={onKeyDown}
+          className={`pointer-events-auto absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-aztec shadow-[0_6px_20px_rgba(0,0,0,0.22)] outline-none transition-transform duration-200 focus-visible:ring-2 focus-visible:ring-pine-green group-active:scale-90 md:h-12 md:w-12 ${
+            touched ? "" : "ba-nudge"
+          }`}
+        >
+          <CaretLeft size={16} weight="bold" aria-hidden />
+          <CaretRight size={16} weight="bold" aria-hidden />
         </div>
-      </div>
-
-      {/* Drag Hint */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/80 text-xs uppercase tracking-[0.2em] font-bold pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        Drag to compare
       </div>
     </div>
   );

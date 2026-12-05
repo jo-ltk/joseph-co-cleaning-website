@@ -571,16 +571,16 @@ export default function IndustriesSection() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="bg-wild-sand pt-12 md:pt-16 text-aztec">
+    <section className="bg-wild-sand pt-12 md:pt-20 text-aztec">
       <div className="px-5 md:px-10 lg:px-20">
       <div className="mx-auto max-w-[1450px]">
-        <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-6 lg:gap-12 mb-10 md:mb-14">
+        <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-3 lg:gap-12 mb-8 md:mb-12">
           <div className="max-w-2xl">
             <motion.span
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-pine-green font-semibold uppercase tracking-widest text-sm mb-4 block"
+              className="text-pine-green font-semibold uppercase tracking-widest text-xs md:text-sm mb-3 md:mb-4 block"
             >
               Expertise
             </motion.span>
@@ -588,7 +588,7 @@ export default function IndustriesSection() {
               as="h2"
               enableBlur={true}
               blurStrength={8}
-              containerClassName="text-2xl md:text-4xl leading-[1.1] text-aztec"
+              containerClassName="text-[1.75rem] leading-[1.1] tracking-tight md:text-4xl lg:text-5xl text-aztec"
             >
               Industries We Serve
             </ScrollReveal>
@@ -598,7 +598,7 @@ export default function IndustriesSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-            className="text-xanadu text-base md:text-lg max-w-sm leading-relaxed"
+            className="text-xanadu text-[15px] md:text-lg max-w-sm leading-relaxed"
           >
             Hover or tap an industry to preview how we tailor our teams, schedules,
             and standards to each environment.
