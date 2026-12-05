@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { useCallback, useEffect, useRef, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import Image from "next/image";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react/dist/ssr";
 
@@ -21,9 +21,9 @@ const clamp = (n: number) => Math.min(100, Math.max(0, n));
 
 /**
  * Before/after comparison.
- * - Pointer events cover mouse, touch and pen with one code path.
- * - `touch-action: pan-y` hands vertical swipes to the browser, so the page keeps scrolling;
- *   only horizontal drags move the divider.
+ * - Mouse/pen use pointer events; touch uses native touch events with a direction lock.
+ * - `touch-action: pan-y` plus a non-passive touchmove lets horizontal drags move the divider
+ *   while vertical swipes still scroll the page.
  * - Position lives in a CSS variable, so dragging never re-renders React.
  */
 export default function BeforeAfterSlider({
@@ -53,24 +53,65 @@ export default function BeforeAfterSlider({
   };
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === "mouse" && e.button !== 0) return;
+    // Touch is handled by the native touch listeners below (more reliable on iOS Safari).
+    if (e.pointerType === "touch" || (e.pointerType === "mouse" && e.button !== 0)) return;
     dragging.current = true;
-    // Touch: wait for the first move so a vertical swipe can still become a page scroll.
-    if (e.pointerType === "mouse") {
-      e.currentTarget.setPointerCapture(e.pointerId);
-      moveTo(e.clientX);
-    }
+    e.currentTarget.setPointerCapture(e.pointerId);
+    moveTo(e.clientX);
   };
 
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (!dragging.current) return;
-    if (!e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.setPointerCapture(e.pointerId);
+    if (e.pointerType === "touch" || !dragging.current) return;
     moveTo(e.clientX);
   };
 
   const stop = () => {
     dragging.current = false;
   };
+
+  // Touch: lock to horizontal or vertical on the first move. Horizontal drags move the divider
+  // (and block page scroll); vertical swipes are left alone so the page still scrolls.
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    let startX = 0;
+    let startY = 0;
+    let mode: "none" | "h" | "v" = "none";
+
+    const onStart = (e: TouchEvent) => {
+      const t = e.touches[0];
+      startX = t.clientX;
+      startY = t.clientY;
+      mode = "none";
+    };
+    const onMove = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (mode === "none") {
+        const dx = Math.abs(t.clientX - startX);
+        const dy = Math.abs(t.clientY - startY);
+        if (dx < 4 && dy < 4) return;
+        mode = dx > dy ? "h" : "v";
+      }
+      if (mode !== "h") return;
+      e.preventDefault();
+      moveTo(t.clientX);
+    };
+    const onEnd = () => {
+      mode = "none";
+    };
+
+    el.addEventListener("touchstart", onStart, { passive: true });
+    el.addEventListener("touchmove", onMove, { passive: false });
+    el.addEventListener("touchend", onEnd, { passive: true });
+    el.addEventListener("touchcancel", onEnd, { passive: true });
+    return () => {
+      el.removeEventListener("touchstart", onStart);
+      el.removeEventListener("touchmove", onMove);
+      el.removeEventListener("touchend", onEnd);
+      el.removeEventListener("touchcancel", onEnd);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const step = e.shiftKey ? 10 : 2;

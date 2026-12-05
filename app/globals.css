@@ -212,6 +212,8 @@ summary::-webkit-details-marker {
   }
 }
 
+[class*="marqueeScroll"] { will-change: transform; backface-visibility: hidden; }
+
 @keyframes marqueeScroll {
   from {
     transform: translateX(0);
@@ -288,7 +290,7 @@ summary::-webkit-details-marker {
   }
 }
 @keyframes stack-recede {
-  to { transform: scale(calc(1 - (var(--n) - var(--i)) * 0.04)); filter: brightness(0.94); }
+  to { transform: scale(calc(1 - (var(--n) - var(--i)) * 0.04)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .ba-nudge { animation: none; }

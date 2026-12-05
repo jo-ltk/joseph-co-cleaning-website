@@ -61,7 +61,7 @@ const testimonials: Testimonial[] = [
     quote: "Discretion and excellence are the hallmarks of their service. Our residence has never looked more pristine.",
     image: "/images/unsplash/photo-1472099645785-5658abf4ff4e.jpg", 
     alt: "Julian Rhodes portrait",
-    variant: "b"
+    variant: "d"
   },
   { 
     name: "Victoria Penhaligon", 
@@ -104,7 +104,7 @@ function CardA({ name, location, quote, image, alt }: Testimonial) {
       <div className="h-[140px] relative overflow-hidden">
         <PhotoPlaceholder name={name} />
         <Image 
-          src={image} alt={alt} fill 
+          src={image} alt={alt} fill sizes="280px" loading="eager" onError={(e) => { e.currentTarget.style.display = "none"; }}
           className="object-cover grayscale-[20%] transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0" 
         />
       </div>
@@ -119,7 +119,7 @@ function CardB({ name, location, quote, image, alt }: Testimonial) {
       <div className="w-1/2 relative h-full overflow-hidden">
         <PhotoPlaceholder name={name} />
         <Image 
-          src={image} alt={alt} fill 
+          src={image} alt={alt} fill sizes="280px" loading="eager" onError={(e) => { e.currentTarget.style.display = "none"; }}
           className="object-cover grayscale-[20%] transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0" 
         />
       </div>
@@ -147,7 +147,7 @@ function CardC({ name, location, tag, quote, image, alt }: Testimonial) {
       <div className="h-[200px] relative overflow-hidden">
         <PhotoPlaceholder name={name} />
         <Image 
-          src={image} alt={alt} fill 
+          src={image} alt={alt} fill sizes="280px" loading="eager" onError={(e) => { e.currentTarget.style.display = "none"; }}
           className="object-cover grayscale-[20%] transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0" 
         />
         <span className="absolute top-3 left-3 bg-aztec text-yellow-green text-[9px] font-bold uppercase tracking-[.18em] px-2.5 py-1 font-sans">
@@ -196,7 +196,7 @@ function CardD({ name, location, quote }: Testimonial) {
 export default function TestimonialsSection() {
   return (
     <section className="bg-wild-sand py-16 md:py-20 overflow-hidden">
-      <div className="mx-auto max-w-[1450px] px-4 sm:px-5 md:px-10 lg:px-20 mb-8 md:mb-12">
+      <div className="mx-auto max-w-[1450px] px-4 sm:px-5 md:px-10 lg:px-20 mb-4 md:mb-12">
         <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-3 lg:gap-12">
           <div className="max-w-2xl">
             <motion.span initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
@@ -217,7 +217,7 @@ export default function TestimonialsSection() {
 
       {/* Marquee — Layout breaks the grid with varying widths */}
       <div className="relative group">
-        <div className="overflow-hidden py-2 md:py-12">
+        <div className="overflow-hidden py-0 md:py-12">
           <div className="flex w-max items-start md:items-stretch gap-5 md:gap-12 px-5 md:px-12 
                           [animation:marqueeScroll_70s_linear_infinite]
                           hover:[animation-play-state:paused]

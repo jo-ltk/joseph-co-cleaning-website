@@ -134,20 +134,42 @@ export default function TapBubbles() {
     const skip = (e: PointerEvent) =>
       e.target instanceof Element && e.target.closest("[data-own-burst]");
 
+    // Touch: a finger usually means "scroll", so bubbles only appear on a clean tap (on release).
+    // Drawing them while the page starts scrolling is what made scrolling stutter on phones.
+    let tapX = 0;
+    let tapY = 0;
+    let tapMoved = false;
+    let tapTarget: EventTarget | null = null;
+
     const onDown = (e: PointerEvent) => {
       if (skip(e)) return;
+      if (e.pointerType === "touch") {
+        tapX = e.clientX;
+        tapY = e.clientY;
+        tapMoved = false;
+        tapTarget = e.target;
+        return;
+      }
       pressed = true;
       emit(e.clientX, e.clientY, 9);
     };
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") {
+        if (Math.abs(e.clientX - tapX) > 8 || Math.abs(e.clientY - tapY) > 8) tapMoved = true;
+        return;
+      }
       if (!pressed || skip(e)) return;
       const now = performance.now();
       if (now - lastTrail < 90) return;
       lastTrail = now;
       emit(e.clientX, e.clientY, 2);
     };
-    const onUp = () => {
+    const onUp = (e: PointerEvent) => {
       pressed = false;
+      if (e.pointerType === "touch" && e.type === "pointerup" && !tapMoved && tapTarget) {
+        emit(tapX, tapY, 7);
+      }
+      tapTarget = null;
     };
 
     window.addEventListener("pointerdown", onDown, { passive: true });

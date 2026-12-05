@@ -11,7 +11,7 @@ export default function MethodologyRockSection() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="overflow-hidden bg-white px-4 pb-24 pt-6 sm:px-5 md:px-10 md:py-20 lg:px-20">
+    <section className="overflow-hidden bg-white px-4 pb-4 pt-12 sm:px-5 md:px-10 md:py-20 lg:px-20">
       <motion.div
         initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
         whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
@@ -43,7 +43,7 @@ export default function MethodologyRockSection() {
           />
 
           <motion.div
-            style={{ transformOrigin: rockPivot }}
+            style={{ transformOrigin: rockPivot, willChange: "transform" }}
             animate={
               shouldReduceMotion
                 ? undefined

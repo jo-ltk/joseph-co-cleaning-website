@@ -103,7 +103,6 @@ export function revealText(
     ease: MOTION.ease.out,
     stagger: by === "lines" ? MOTION.stagger.lines : MOTION.stagger.words,
     scrollTrigger: { ...once(trigger, MOTION.start.text), scroller: opts.scroller },
-    onComplete: () => split.revert(),
   });
 }
 
