@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { useCallback, useRef, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import Image from "next/image";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react/dist/ssr";
 
@@ -40,7 +40,6 @@ export default function BeforeAfterSlider({
   const handleRef = useRef<HTMLDivElement>(null);
   const posRef = useRef(50);
   const dragging = useRef(false);
-  const [touched, setTouched] = useState(false);
 
   const setPos = useCallback((value: number) => {
     posRef.current = clamp(value);
@@ -56,7 +55,6 @@ export default function BeforeAfterSlider({
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     dragging.current = true;
-    setTouched(true);
     // Touch: wait for the first move so a vertical swipe can still become a page scroll.
     if (e.pointerType === "mouse") {
       e.currentTarget.setPointerCapture(e.pointerId);
@@ -84,14 +82,13 @@ export default function BeforeAfterSlider({
       : null;
     if (next === null) return;
     e.preventDefault();
-    setTouched(true);
     setPos(next);
   };
 
   return (
     <div
       ref={rootRef}
-      className={`ba-slider group relative w-full cursor-ew-resize select-none overflow-hidden ${className}`}
+      data-own-burst className={`ba-slider group relative w-full cursor-ew-resize select-none overflow-hidden ${className}`}
       style={{ "--pos": "50%", touchAction: "pan-y" } as CSSProperties}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -129,9 +126,7 @@ export default function BeforeAfterSlider({
           aria-valuemax={100}
           aria-valuenow={50}
           onKeyDown={onKeyDown}
-          className={`pointer-events-auto absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-aztec shadow-[0_6px_20px_rgba(0,0,0,0.22)] outline-none transition-transform duration-200 focus-visible:ring-2 focus-visible:ring-pine-green group-active:scale-90 md:h-12 md:w-12 ${
-            touched ? "" : "ba-nudge"
-          }`}
+          className={`pointer-events-auto absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-aztec shadow-[0_6px_20px_rgba(0,0,0,0.22)] outline-none transition-transform duration-200 focus-visible:ring-2 focus-visible:ring-pine-green group-active:scale-90 md:h-12 md:w-12 `}
         >
           <CaretLeft size={16} weight="bold" aria-hidden />
           <CaretRight size={16} weight="bold" aria-hidden />

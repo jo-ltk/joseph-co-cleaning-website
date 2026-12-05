@@ -98,22 +98,22 @@ export default function Hero() {
         </div>
 
         {/* White bottom panel */}
-        <div className="flex flex-col flex-1 bg-white px-5 pt-5 pb-10">
+        <div className="flex flex-col flex-1 justify-center bg-white px-6 py-10">
 
           {/* Description */}
           <p
             data-hero-fade
-            className="text-[0.93rem] leading-[1.65] font-normal max-w-[320px]"
+            className="text-base leading-[1.7] font-normal max-w-[320px]"
             style={{ fontFamily: "var(--font-inter), sans-serif", color: "rgba(30,42,30,0.52)" }}
           >
-            Outstanding cleaning and property services tailored for high-end residential and commercial environments.
+            Premium cleaning for homes and businesses.
           </p>
 
           {/* Push CTAs to bottom */}
-          <div className="flex-1 min-h-[1.5rem]" />
+          <div className="h-8" />
 
           {/* CTAs */}
-          <div data-hero-fade className="flex flex-col gap-3">
+          <div data-hero-fade className="flex flex-col gap-4">
             <motion.div whileTap={{ scale: 0.975 }}>
               <ButtonLink
                 href="/contact?source=Homepage Hero Mobile"
@@ -198,7 +198,7 @@ export default function Hero() {
               className="max-w-[480px] text-balance text-lg font-medium leading-relaxed text-white/90 drop-shadow-[0_10px_30px_rgba(0,0,0,0.3)]"
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
-              Delivering outstanding cleaning and property services tailored for high-end residential and commercial environments.
+              Premium cleaning for homes and businesses.
             </p>
 
             <div

@@ -9,25 +9,25 @@ const points = [
   {
     title: "Fast Service",
     description:
-      "Responsive scheduling and efficient cleaning protocols to respect your valuable time.",
+      "Quick scheduling, efficient cleans.",
     Icon: Timer,
   },
   {
     title: "Professional Team",
     description:
-      "Extensively trained, background-checked specialists dedicated to immaculate standards.",
+      "Trained, background-checked cleaners.",
     Icon: Users,
   },
   {
     title: "Eco-Friendly",
     description:
-      "Sustainable, non-toxic products that protect your environment and the planet.",
+      "Safe, non-toxic products.",
     Icon: Leaf,
   },
   {
     title: "Affordable Pricing",
     description:
-      "Transparent, competitive rates for premium services without compromising on quality.",
+      "Clear, competitive rates.",
     Icon: Tag,
   },
 ];
@@ -40,7 +40,7 @@ const ease = "ease-[cubic-bezier(0.22,1,0.36,1)]";
  */
 export default function WhyChooseUs() {
   return (
-    <section className="relative overflow-hidden bg-aztec pt-12 text-wild-sand md:pt-20">
+    <section className="relative overflow-hidden bg-aztec pt-16 text-wild-sand md:pt-20">
       {/* Soft lime glow for depth */}
       <div
         aria-hidden
@@ -69,7 +69,7 @@ export default function WhyChooseUs() {
             <p
               data-reveal
               data-reveal-delay="0.15"
-              className="max-w-sm border-t border-yellow-green/40 pt-5 text-base leading-relaxed text-xanadu md:text-lg lg:col-span-4 lg:justify-self-end"
+              className="hidden max-w-sm border-t border-yellow-green/40 pt-5 text-base leading-relaxed text-xanadu md:block md:text-lg lg:col-span-4 lg:justify-self-end"
             >
               Setting the benchmark for excellence in professional cleaning through a
               relentless commitment to quality and integrity.

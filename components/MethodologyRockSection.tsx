@@ -11,13 +11,13 @@ export default function MethodologyRockSection() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="overflow-hidden bg-white px-4 py-12 sm:px-5 md:px-10 md:py-20 lg:px-20">
+    <section className="overflow-hidden bg-white px-4 pb-24 pt-6 sm:px-5 md:px-10 md:py-20 lg:px-20">
       <motion.div
         initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
         whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.7, ease: smoothEase }}
-        className="mx-auto flex max-w-6xl items-center justify-between gap-10"
+        className="mx-auto flex max-w-6xl items-center justify-center gap-5 md:justify-between md:gap-10"
       >
         {/* Rock */}
         <motion.div

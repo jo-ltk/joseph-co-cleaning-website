@@ -131,7 +131,7 @@ export default function RecentProjectsSection() {
   const { trackRef, barRef, active, onScroll, page } = useGalleryTrack();
 
   return (
-    <section className="overflow-hidden bg-white py-12 text-aztec md:py-20">
+    <section className="overflow-hidden bg-white py-16 text-aztec md:py-20">
       {/* Header */}
       <div className="px-4 sm:px-5 md:px-10 lg:px-20">
         <div className="mx-auto mb-8 grid max-w-[1450px] gap-3 md:mb-12 md:gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
@@ -153,7 +153,7 @@ export default function RecentProjectsSection() {
           <p
             data-reveal
             data-reveal-delay="0.15"
-            className="max-w-sm text-[15px] leading-relaxed text-xanadu md:border-t md:border-pine-green/30 md:pt-5 md:text-lg lg:col-span-4 lg:justify-self-end"
+            className="hidden max-w-sm text-[15px] leading-relaxed text-xanadu md:block md:border-t md:border-pine-green/30 md:pt-5 md:text-lg lg:col-span-4 lg:justify-self-end"
           >
             Explore our portfolio of high-end penthouses, corporate headquarters, and luxury estates maintained to the Joseph.co standard.
           </p>

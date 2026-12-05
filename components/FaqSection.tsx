@@ -18,7 +18,7 @@ export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section className="bg-wild-sand py-12 md:py-20 px-4 sm:px-5 md:px-10 lg:px-20 text-aztec">
+    <section className="bg-wild-sand py-16 md:py-20 px-4 sm:px-5 md:px-10 lg:px-20 text-aztec">
       <div className="mx-auto max-w-[1450px]">
         <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-4 lg:gap-12 mb-8 md:mb-12">
           <div className="max-w-2xl">

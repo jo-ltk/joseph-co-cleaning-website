@@ -67,7 +67,7 @@ export default function CtaPodSection() {
               data-reveal-delay="0.1"
               className="mb-10 max-w-md text-base leading-relaxed text-white/65 md:text-lg"
             >
-              Tell us about your property. We will build a bespoke cleaning plan around your schedule, finish, and standards.
+              Tell us about your property and we will build a plan around it.
             </p>
 
             <div data-reveal data-reveal-delay="0.2" className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">

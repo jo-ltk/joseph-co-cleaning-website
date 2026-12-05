@@ -35,7 +35,7 @@ const industries: Industry[] = [
   {
     title: "Corporate Offices",
     summary:
-      "Maintain a professional and healthy workspace with our comprehensive commercial cleaning solutions.",
+      "Healthy, professional workspaces.",
     tag: "Commercial",
     image: "/images/trust-finish.png",
     imagePosition: "center center",
@@ -45,7 +45,7 @@ const industries: Industry[] = [
   {
     title: "Luxury Residential",
     summary:
-      "Detailed care for high-end homes, ensuring every corner reflects the elegance of your living space.",
+      "Detailed care for high-end homes.",
     tag: "Residential",
     image: "/images/luxury-residential.png",
     imagePosition: "center center",
@@ -55,7 +55,7 @@ const industries: Industry[] = [
   {
     title: "Retail & Showrooms",
     summary:
-      "Create an inviting atmosphere for your customers with pristine floors and spotless displays.",
+      "Spotless floors and displays.",
     tag: "Retail",
     image: "/images/retail-showrooms.png",
     imagePosition: "center center",
@@ -65,7 +65,7 @@ const industries: Industry[] = [
   {
     title: "Post-Construction",
     summary:
-      "Final touch cleaning that transforms construction sites into move-in ready, immaculate properties.",
+      "Move-in ready after the builders.",
     tag: "Specialized",
     image: "/images/post-construction.png",
     imagePosition: "center center",
@@ -75,7 +75,7 @@ const industries: Industry[] = [
   {
     title: "Private Estates",
     summary:
-      "Comprehensive exterior care for distinguished properties, from manicured gardens to pristine driveways.",
+      "Exterior care for grounds and driveways.",
     tag: "Outdoor",
     image: "/images/about-hero.png",
     imagePosition: "center center",
@@ -85,7 +85,7 @@ const industries: Industry[] = [
   {
     title: "Property Services",
     summary:
-      "Property management support, professional letting services, and coordinated move-in and move-out assistance for landlords, agents, and property owners.",
+      "Letting and move-in/out support for landlords and agents.",
     tag: "Property",
     image: "/images/unsplash/photo-1600585154340-be6161a56a0c.jpg",
     imagePosition: "center center",
@@ -571,7 +571,7 @@ export default function IndustriesSection() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="bg-wild-sand pt-12 md:pt-20 text-aztec">
+    <section className="bg-wild-sand pt-16 md:pt-20 text-aztec">
       <div className="px-5 md:px-10 lg:px-20">
       <div className="mx-auto max-w-[1450px]">
         <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-3 lg:gap-12 mb-8 md:mb-12">

@@ -9,10 +9,10 @@ import { useMotion } from "@/lib/motion/useMotion";
 import { scrubProgression } from "@/lib/motion/animations";
 
 const steps = [
-  { number: "01", title: "Book", description: "Select your service and preferred time through our seamless booking interface.", icon: <CalendarCheck size={28} weight="light" /> },
-  { number: "02", title: "We Arrive", description: "Our vetted specialists arrive promptly, fully equipped with premium cleaning supplies.", icon: <HouseLine size={28} weight="light" /> },
-  { number: "03", title: "Clean", description: "We execute our signature multi-point protocol with obsessive attention to detail.", icon: <Sparkle size={28} weight="light" /> },
-  { number: "04", title: "Done", description: "Your space is transformed. We conduct a final quality check for your peace of mind.", icon: <CheckCircle size={28} weight="light" /> },
+  { number: "01", title: "Book", description: "Pick your service and time.", icon: <CalendarCheck size={28} weight="light" /> },
+  { number: "02", title: "We Arrive", description: "Vetted cleaners arrive fully equipped.", icon: <HouseLine size={28} weight="light" /> },
+  { number: "03", title: "Clean", description: "A thorough multi-point clean.", icon: <Sparkle size={28} weight="light" /> },
+  { number: "04", title: "Done", description: "Final quality check, then you're done.", icon: <CheckCircle size={28} weight="light" /> },
 ];
 
 export default function ProcessSection() {
@@ -34,7 +34,7 @@ export default function ProcessSection() {
   );
 
   return (
-    <section ref={sectionRef} className="bg-wild-sand pt-12 pb-4 md:pt-20 md:pb-8 px-4 sm:px-5 md:px-10 lg:px-20 overflow-hidden">
+    <section ref={sectionRef} className="bg-wild-sand pt-16 pb-8 md:pt-20 md:pb-8 px-4 sm:px-5 md:px-10 lg:px-20 overflow-hidden">
       <div className="mx-auto max-w-[1450px]">
         <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-3 lg:gap-12 mb-8 md:mb-12">
           <div className="max-w-2xl">
@@ -63,7 +63,7 @@ export default function ProcessSection() {
 
         <div ref={gridRef} className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-6 md:gap-y-16 lg:gap-x-8 relative">
           {steps.map((step, index) => (
-            <div key={step.title} data-process-step className="relative flex flex-col items-center group rounded-2xl bg-white/60 p-3 md:bg-transparent md:p-0">
+            <div key={step.title} data-process-step className="relative flex flex-col items-center group">
               {index < steps.length - 1 && (
                 <div className="pointer-events-none absolute right-[-25%] top-[12px] hidden text-xanadu lg:block z-0 opacity-40">
                   <svg data-process-connector viewBox="0 0 170 52" aria-hidden="true" className="h-[52px] w-[150px]" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">

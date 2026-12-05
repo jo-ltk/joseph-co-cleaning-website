@@ -31,10 +31,10 @@ const comparisons = [
 
 export default function ResultsComparison() {
   return (
-    <section className="overflow-hidden bg-white px-4 py-12 sm:px-5 md:px-10 md:py-20 lg:px-20">
+    <section className="overflow-hidden bg-white px-4 py-16 sm:px-5 md:px-10 md:py-20 lg:px-20">
       <div className="mx-auto max-w-[1450px]">
         {/* Header */}
-        <div className="mb-8 grid gap-4 md:mb-12 lg:grid-cols-12 lg:items-end lg:gap-12">
+        <div className="mb-10 grid gap-4 md:mb-12 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="lg:col-span-8">
             <span
               data-reveal
@@ -53,7 +53,7 @@ export default function ResultsComparison() {
           <p
             data-reveal
             data-reveal-delay="0.15"
-            className="max-w-sm text-[15px] leading-relaxed text-xanadu md:border-t md:border-pine-green/30 md:pt-5 md:text-lg lg:col-span-4 lg:justify-self-end"
+            className="hidden max-w-sm text-[15px] leading-relaxed text-xanadu md:block md:border-t md:border-pine-green/30 md:pt-5 md:text-lg lg:col-span-4 lg:justify-self-end"
           >
             Experience the dramatic difference our specialized cleaning protocols make in
             restoring and maintaining premium environments.

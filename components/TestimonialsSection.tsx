@@ -74,6 +74,16 @@ const testimonials: Testimonial[] = [
   },
 ];
 
+// Shown behind each portrait: fills the frame if a photo is missing or still loading
+function PhotoPlaceholder({ name }: { name: string }) {
+  const initials = name.split(" ").map((w) => w[0]).slice(0, 2).join("");
+  return (
+    <div aria-hidden className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-aztec to-xanadu">
+      <span className="font-sans text-5xl font-semibold tracking-widest text-yellow-green/80">{initials}</span>
+    </div>
+  );
+}
+
 // Variant A (narrow, 240px) — tall text card with a slim image strip at the bottom
 function CardA({ name, location, quote, image, alt }: Testimonial) {
   return (
@@ -92,6 +102,7 @@ function CardA({ name, location, quote, image, alt }: Testimonial) {
         </div>
       </div>
       <div className="h-[140px] relative overflow-hidden">
+        <PhotoPlaceholder name={name} />
         <Image 
           src={image} alt={alt} fill 
           className="object-cover grayscale-[20%] transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0" 
@@ -106,6 +117,7 @@ function CardB({ name, location, quote, image, alt }: Testimonial) {
   return (
     <article className="group flex-shrink-0 w-[420px] h-auto md:h-[420px] bg-white border border-aztec/8 overflow-hidden flex flex-row transition-all duration-300 hover:shadow-xl">
       <div className="w-1/2 relative h-full overflow-hidden">
+        <PhotoPlaceholder name={name} />
         <Image 
           src={image} alt={alt} fill 
           className="object-cover grayscale-[20%] transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0" 
@@ -133,6 +145,7 @@ function CardC({ name, location, tag, quote, image, alt }: Testimonial) {
   return (
     <article className="group flex-shrink-0 w-[280px] h-auto md:h-[480px] bg-white border border-aztec/8 overflow-hidden flex flex-col transition-all duration-300 hover:shadow-xl">
       <div className="h-[200px] relative overflow-hidden">
+        <PhotoPlaceholder name={name} />
         <Image 
           src={image} alt={alt} fill 
           className="object-cover grayscale-[20%] transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0" 
@@ -182,7 +195,7 @@ function CardD({ name, location, quote }: Testimonial) {
 
 export default function TestimonialsSection() {
   return (
-    <section className="bg-wild-sand py-12 md:py-20 overflow-hidden">
+    <section className="bg-wild-sand py-16 md:py-20 overflow-hidden">
       <div className="mx-auto max-w-[1450px] px-4 sm:px-5 md:px-10 lg:px-20 mb-8 md:mb-12">
         <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-3 lg:gap-12">
           <div className="max-w-2xl">

@@ -29,7 +29,7 @@ const plans: Plan[] = [
     price: "20",
     unit: "/hr",
     tagline: "Weekly rhythm",
-    description: "Ideal for regular home maintenance and light commercial upkeep.",
+    description: "Regular home and light commercial upkeep.",
     features: [
       "Dusting & vacuuming",
       "Kitchen & bathroom sanitation",
@@ -43,7 +43,7 @@ const plans: Plan[] = [
     price: "25",
     unit: "/hr",
     tagline: "Most booked",
-    description: "Intensive seasonal refresh with detail work standard cleans skip.",
+    description: "Intensive seasonal refresh.",
     popular: true,
     features: [
       "Everything in Standard",
@@ -59,7 +59,7 @@ const plans: Plan[] = [
     unit: "",
     prefix: "from",
     tagline: "Move-ready",
-    description: "Complete move-in/out service with deposit-back confidence.",
+    description: "Move-in/out, deposit-back ready.",
     features: [
       "Full property sanitization",
       "Deep carpet cleaning",
@@ -193,7 +193,7 @@ function PricingCard({ plan, index }: { plan: Plan; index: number }) {
 
 export default function PricingSection() {
   return (
-    <section className="relative overflow-clip border-t border-aztec/8 bg-wild-sand px-4 py-12 sm:px-5 md:px-10 md:py-20 lg:px-20">
+    <section className="relative overflow-clip border-t border-aztec/8 bg-wild-sand px-4 py-16 sm:px-5 md:px-10 md:py-20 lg:px-20">
       <div className="relative mx-auto max-w-[1450px]">
         {/* Header */}
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
@@ -216,7 +216,7 @@ export default function PricingSection() {
           <p
             data-reveal
             data-reveal-delay="0.15"
-            className="max-w-sm text-[15px] leading-relaxed text-xanadu md:text-lg lg:border-t lg:border-pine-green/30 lg:pt-5"
+            className="hidden max-w-sm text-[15px] leading-relaxed text-xanadu md:block md:text-lg lg:border-t lg:border-pine-green/30 lg:pt-5"
           >
             Three clear packages — pick what fits, then get a tailored quote for your
             property in minutes.
